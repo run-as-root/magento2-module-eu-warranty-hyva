@@ -3,7 +3,7 @@
     "description": "Hyva Theme compatibility for run-as-root/module-eu-warranty",
     "type": "magento2-module",
     "license": ["OSL-3.0"],
-    "version": "0.10.0",
+    "version": "0.10.1",
     "require": {
         "run-as-root/module-eu-warranty": "*",
         "hyva-themes/magento2-theme-module": "*"
