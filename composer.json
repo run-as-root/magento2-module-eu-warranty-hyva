@@ -6,6 +6,7 @@
     "version": "0.10.1",
     "require": {
         "run-as-root/module-eu-warranty": "*",
+        "hyva-themes/magento2-compat-module-fallback": "^1.1.2",
         "hyva-themes/magento2-theme-module": "*"
     },
     "autoload": {

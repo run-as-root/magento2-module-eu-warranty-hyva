@@ -5,6 +5,7 @@
         <sequence>
             <module name="RunAsRoot_EuWarranty"/>
             <module name="Hyva_Theme"/>
+            <module name="Hyva_CompatModuleFallback"/>
         </sequence>
     </module>
 </config>
