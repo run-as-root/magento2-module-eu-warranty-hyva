@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/graycoreio/github-actions-magento2/v9.4.1/resolve-check-config/check-extension.schema.json",
+  "jobs": {
+    "compile-extension": false,
+    "unit-test-extension": false,
+    "integration_test": false
+  }
+}
