@@ -18,10 +18,12 @@ Show the EU legal guarantee notice on a Hyvä storefront. This module replaces t
 
 ## Installation
 
-With Hyvä Theme installed, run these commands from the Magento project root. Composer pulls in the [base module](https://github.com/run-as-root/magento2-module-eu-warranty) too.
+With Hyvä Theme installed, run these commands from the Magento project root. Composer installs the [base module](https://github.com/run-as-root/magento2-module-eu-warranty) and Hyvä’s compatibility fallback. The fallback includes the module in the Tailwind configuration from version 1.1.2 onwards.
+
+> On 0.10.1, [install the fallback explicitly](https://github.com/run-as-root/magento2-module-eu-warranty-hyva/issues/2) with `composer require hyva-themes/magento2-compat-module-fallback` before enabling the modules.
 
 ```bash
-composer require run-as-root/module-eu-warranty-hyva hyva-themes/magento2-compat-module-fallback
+composer require run-as-root/module-eu-warranty-hyva
 bin/magento module:enable RunAsRoot_EuWarranty Hyva_CompatModuleFallback RunAsRoot_EuWarrantyHyva
 bin/magento setup:upgrade
 bin/magento hyva:config:generate
@@ -35,7 +37,11 @@ Open **Stores > Configuration > General > EU Warranty Information**. Choose **No
 
 The [base module](https://github.com/run-as-root/magento2-module-eu-warranty#configuration) controls the route, page title, heading, language and [order emails](https://github.com/run-as-root/magento2-module-eu-warranty#order-confirmation-email). There are no additional Hyvä settings. Luma store views keep the original template.
 
-Hyvä’s `CompatModuleRegistry` selects [the Hyvä template](view/frontend/templates/notice/page.phtml) through [the fallback registration](etc/frontend/di.xml). If the link has no external-link icon, [check that `Hyva_CompatModuleFallback` is enabled](https://github.com/run-as-root/magento2-module-eu-warranty-hyva/issues/2). If the icon appears but the notice is oversized, check that `app/etc/hyva-themes.json` includes the compatibility module and rebuild the theme CSS.
+## Verify the storefront
+
+Open `/eu-warranty` on a Hyvä store view. Check for an external-link icon next to the full-text link and a border around the notice. On mobile, the image should fit without horizontal scrolling.
+
+Hyvä’s `CompatModuleRegistry` selects [the Hyvä template](view/frontend/templates/notice/page.phtml) through [the fallback registration](etc/frontend/di.xml). If the icon is missing, check that `Hyva_CompatModuleFallback` is enabled. If the icon appears but the notice is oversized, check that `app/etc/hyva-themes.json` includes the compatibility module and rebuild the theme CSS.
 
 ## Customizing
 
